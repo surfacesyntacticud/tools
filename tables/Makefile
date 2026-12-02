@@ -2,6 +2,7 @@ VERSION=2.19
 UD=/users/guillaum/resources/ud-treebanks-v${VERSION}
 SUD=/users/guillaum/resources/sud-treebanks-v${VERSION}
 SP_UD=/users/guillaum/resources/SP_ud-treebanks-v${VERSION}
+RUD=/users/guillaum/resources/romance_ud-v${VERSION}
 
 FEAT_LIST=PronType Gender VerbForm NumType Animacy Mood Poss NounClass Tense Reflex Number Aspect Foreign Case Voice Abbr Definite Typo Degree Polarity Person Polite Clusivity ExtPos Deixis DeixisRef
 UD_LIST=acl advcl advmod amod appos _aux case cc ccomp clf compound conj cop csubj dep det discourse dislocated expl fixed flat goeswith iobj list mark nmod nsubj nummod obj obl orphan parataxis punct reparandum root vocative xcomp
@@ -45,6 +46,10 @@ build_SP_meta:
 	mkdir -p SP_meta
 	python build_table.py --instance spoken --prefix "SP_" -c "SP_UD ${VERSION}" -f "${FILTER}" -o SP_meta/META.json ${SP_UD} META
 
+build_rud_meta:
+	mkdir -p rud_meta
+	python build_table.py -c "RUD ${VERSION}" -f "${FILTER}" -o rud_meta/META.json ${RUD} META
+
 build_sud_deps:
 	mkdir -p sud_deps
 	python build_table.py -c "SUD ${VERSION}" -f "${FILTER}" -o sud_deps/DEPS.json ${SUD} DEPS
@@ -64,6 +69,15 @@ build_ud_deps:
 		python build_table.py -c "UD ${VERSION}" -f "${FILTER}" -o ud_deps/$$udep.json ${UD} SUBREL:$$udep ; \
 	done
 
+build_rud_deps:
+	mkdir -p rud_deps
+	python build_table.py -c "UD ${VERSION}" -f "${FILTER}" -o rud_deps/DEPS.json ${RUD} DEPS
+	python build_table.py -c "UD ${VERSION}" -f "${FILTER}" -o rud_deps/UDEPS.json ${RUD} UDEPS
+	@for udep in ${UD_LIST} ; do \
+		echo "================= Building table for udep: $$udep =================" ; \
+		python build_table.py -c "UD ${VERSION}" -f "${FILTER}" -o rud_deps/$$udep.json ${RUD} SUBREL:$$udep ; \
+	done
+
 build_SP_ud_deps:
 	mkdir -p SP_ud_deps
 	python build_table.py --instance spoken --prefix "SP_" -c "SP_UD ${VERSION}" -f "${FILTER}" -o SP_ud_deps/DEPS.json ${SP_UD} DEPS
@@ -80,6 +94,15 @@ build_ud_feats:
 	@for feat in ${FEAT_LIST} ; do \
 		echo "================= Building table for feature: $$feat =================" ; \
 		python build_table.py -c "UD ${VERSION}" -f "${FILTER}" -o ud_feats/$$feat.json ${UD} FEAT:$$feat ; \
+	done
+
+build_rud_feats:
+	mkdir -p rud_feats
+	python build_table.py -c "UD ${VERSION}" -f "${FILTER}" -o rud_feats/FEATS.json ${RUD} FEATS
+	python build_table.py -c "UD ${VERSION}" -f "${FILTER}" -o rud_feats/MISC.json ${RUD} MISC
+	@for feat in ${FEAT_LIST} ; do \
+		echo "================= Building table for feature: $$feat =================" ; \
+		python build_table.py -c "UD ${VERSION}" -f "${FILTER}" -o rud_feats/$$feat.json ${RUD} FEAT:$$feat ; \
 	done
 
 build_sud_feats:
@@ -113,8 +136,8 @@ purge:
 	rm -f count.json
 
 start:
-	python -m http.server &
-	open "http://localhost:8000/?data=sud_deps/DEPS"
+	python -m http.server 8723 &
+	open "http://localhost:8723/?data=sud_deps/DEPS"
 
 stop:
-	kill `lsof -t -i :8000`
+	kill `lsof -t -i :8723`
