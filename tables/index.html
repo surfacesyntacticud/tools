@@ -57,7 +57,7 @@
   <div id="app" class="example-wrapper">
 
     <!-- The Modal NB: should be at the top to be started from JS (stackoverflow.com/questions/18553726) -->
-    <div class="modal fade" id="myModal">
+    <div class="modal fade" id="Collections_modal">
       <div class="modal-dialog modal-lg">
         <div class="modal-content">
         
@@ -158,6 +158,16 @@
 
             <div class="row" style="margin-bottom: 20px;">
               <div class="col-sm-4">
+                <a href="?data=SP_ud_deps/DEPS">
+                  <div class="card">
+                    <div class="card-header">Dependencies in Spoken_UD ({{count["SP_ud_deps"]}} tables)</div>
+                    <div class="card-body" style="text-align: center;">
+                      <img src="https://grew.fr/download/SP/Logo_SP.jpg" style="height: 50px;" alt="Spoken UD logo">
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-4">
                 <a href="?data=SP_ud_feats/FEATS">
                   <div class="card">
                     <div class="card-header">Features in Spoken_UD ({{count["SP_ud_feats"]}} tables)</div>
@@ -177,25 +187,34 @@
                   </div>
                 </a>
               </div>
-              <div class="col-sm-4">
-                <a href="?data=SP_ud_deps/DEPS">
-                  <div class="card">
-                    <div class="card-header">Dependencies in Spoken_UD ({{count["SP_ud_deps"]}} tables)</div>
-                    <div class="card-body" style="text-align: center;">
-                      <img src="https://grew.fr/download/SP/Logo_SP.jpg" style="height: 50px;" alt="Spoken UD logo">
-                    </div>
-                  </div>
-                </a>
-              </div>
             </div>
 
             <p>Subset of Romance languages</p>
 
             <div class="row" style="margin-bottom: 20px;">
               <div class="col-sm-4">
+                <a href="?data=rud_deps/DEPS">
+                  <div class="card">
+                    <div class="card-header">Dependencies in Romance_UD ({{count["rud_deps"]}} tables)</div>
+                    <div class="card-body" style="text-align: center;">
+                        <img 
+                          width="200"
+                          height="120" 
+                          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/960px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail" 
+                          srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/330px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 330w, https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/960px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/1280px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/3840px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 3840w" sizes="auto" loading="lazy" alt="Romance-languages-diagram-en">
+                    </div>
+                    <a 
+                      href="https://commons.wikimedia.org/wiki/File:Romance_languages_diagram_en.svg"
+                      title="El Bux, CC BY-SA 4.0, via Wikimedia Commons">
+                      <small>El Bux, CC BY-SA 4.0, via Wikimedia Commons</small>
+                    </a>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-4">
                 <a href="?data=rud_feats/FEATS">
                   <div class="card">
-                    <div class="card-header">Features in Romance_UD ({{count["rud_meta"]}} table)</div>
+                    <div class="card-header">Features in Romance_UD ({{count["rud_feats"]}} tables)</div>
                     <div class="card-body" style="text-align: center;">
                         <img 
                           width="200"
@@ -230,25 +249,6 @@
                   </div>
               </a>
               </div>
-              <div class="col-sm-4">
-                <a href="?data=rud_deps/DEPS">
-                  <div class="card">
-                    <div class="card-header">Dependencies in Romance_UD ({{count["rud_meta"]}} table)</div>
-                    <div class="card-body" style="text-align: center;">
-                        <img 
-                          width="200"
-                          height="120" 
-                          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/960px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail" 
-                          srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/330px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 330w, https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/960px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/1280px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Romance_languages_diagram_en.svg/3840px-Romance_languages_diagram_en.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 3840w" sizes="auto" loading="lazy" alt="Romance-languages-diagram-en">
-                    </div>
-                    <a 
-                      href="https://commons.wikimedia.org/wiki/File:Romance_languages_diagram_en.svg"
-                      title="El Bux, CC BY-SA 4.0, via Wikimedia Commons">
-                      <small>El Bux, CC BY-SA 4.0, via Wikimedia Commons</small>
-                    </a>
-                  </div>
-                </a>
-              </div>
             </div>
 
           </div>
@@ -261,7 +261,7 @@
         </div>
       </div>
     </div>
-  
+
     <div class="row" style="width: 100%; margin: auto">
       <div class="col-sm-1" style="padding-left: 0;">
         <button v-show='!portal' type="button" class="btn btn-success btn-sm" onclick="javascript:open_modal()">Collections</button>
@@ -378,6 +378,43 @@
           :class="{ 'btn-warning': table==feat, 'btn-secondary' : table!=feat }">
           {{feat}}
           <span class="badge badge-light">{{ count["SP_ud_feats/"+feat] }}</span>
+        </button>
+      </a>
+    </div>
+
+    <!---------------------------- RUD + FEATS ----------------------------->
+    <div v-show='collection=="rud_feats"' style="margin-bottom: 10px;">
+      <a href='?data=rud_feats/FEATS'>
+        <button
+          type="button"
+          class="btn btn-sm"
+          data-toggle="tooltip"
+          title="All feature names used in the column 6 in CoNLL"
+          :class="{ 'btn-warning': table=='FEATS', 'btn-secondary' : table!='FEATS' }">
+          FEATS
+          <span class="badge badge-light">{{ count["rud_feats/FEATS"] }}</span>
+        </button>
+      </a>
+      •••
+      <a href='?data=rud_feats/MISC'>
+        <button 
+          type="button" 
+          class="btn btn-sm" 
+          data-toggle="tooltip" 
+          title="All feature names used in the column 10 in CoNLL" 
+          :class="{ 'btn-warning': table=='MISC', 'btn-secondary' : table!='MISC' }">
+          MISC
+          <span class="badge badge-light">{{ count["rud_feats/MISC"] }}</span>
+        </button>
+      </a>
+      •••
+      <a v-for="feat in features" v-bind:href='"?data=" + collection + "/" + feat'>
+        <button 
+          type="button"
+          class="btn btn-sm" 
+          :class="{ 'btn-warning': table==feat, 'btn-secondary' : table!=feat }">
+          {{feat}}
+          <span class="badge badge-light">{{ count["rud_feats/"+feat] }}</span>
         </button>
       </a>
     </div>
@@ -505,6 +542,44 @@
       </a>
     </div>
 
+    <!---------------------------- RUD + DEPS ----------------------------->
+    <div v-show='collection=="rud_deps"' style="margin-bottom: 10px;">
+      <a href='?data=rud_deps/DEPS'>
+        <button
+          type="button"
+          data-toggle="tooltip"
+          title="All deps with their subtytpe (nsubj and nsubj:pass are two different columns)." 
+          class="btn btn-sm"
+          :class="{ 'btn-warning': table=='DEPS', 'btn-secondary' : table!='DEPS' }">
+          DEPS
+          <span class="badge badge-light">{{ count["rud_deps/DEPS"] }}</span>
+        </button>
+      </a>
+      •••
+      <a href='?data=rud_deps/UDEPS'>
+        <button 
+          type="button"
+          data-toggle="tooltip"
+          title="Universal deps: without taking subtypes into account (nsubj and nsubj:pass are in the same column)" 
+          class="btn btn-sm"
+          :class="{ 'btn-warning': table=='UDEPS', 'btn-secondary' : table!='UDEPS' }">
+          UDEPS
+          <span class="badge badge-light">{{ count["rud_deps/UDEPS"] }}</span>
+        </button>
+      </a>
+      •••
+      <a v-for="dep in ud_deps" v-bind:href='"?data=" + collection + "/" + dep'>
+        <button
+          type="button"
+          class="btn btn-sm"
+          :class="{ 'btn-warning': table==dep, 'btn-secondary' : table!=dep }">
+          {{ (dep == "_aux" ? "aux" : dep) }}
+          <span class="badge badge-light">{{ count["rud_deps/"+dep] }}</span>
+        </button>
+      </a>
+    </div>
+
+    <!---------------------------- Display & Filters ----------------------------->
     <div style="margin-bottom: 10px;">
     Display:
       <div class="btn-group" role="group">

@@ -6,7 +6,7 @@ collections = [
   "sud_meta", "sud_deps", "sud_feats", 
   "ud_meta", "ud_deps", "ud_feats", 
   "SP_meta", "SP_ud_deps", "SP_ud_feats",
-  "rud_meta", "rud_ud_deps", "rud_ud_feats",
+  "rud_meta", "rud_deps", "rud_feats",
 ]
 
 dict={}

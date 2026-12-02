@@ -25,7 +25,7 @@ var app = new Vue({
     nb_filtered_rows: 0,
 
     collection: "ud_feats",  // "ud_feats", "ud_deps", "sud_deps", "meta"
-    features: ["PronType", "Gender", "VerbForm", "NumType", "Animacy", "Mood", "Poss", "NounClass", "Tense", "Reflex", "Number", "Aspect", "Foreign", "Case", "Voice", "Abbr", "Definite", "Evident", "Typo", "Degree", "Polarity", "Person", "Polite", "Clusivity", "ExtPos", "Deixis", "DeixisRef"],
+    features: ["PronType", "Gender", "VerbForm", "NumType", "Animacy", "Mood", "Poss", "NounClass", "Tense", "Reflex", "Number", "Aspect", "Foreign", "Case", "Voice", "Abbr", "Definite", "Typo", "Degree", "Polarity", "Person", "Polite", "Clusivity", "ExtPos", "Deixis", "DeixisRef"],
     ud_deps:["acl","advcl","advmod","amod","appos","_aux","case","cc","ccomp","clf","compound","conj","cop","csubj","dep","det","discourse","dislocated","expl","fixed","flat","goeswith","iobj","list","mark","nmod","nsubj","nummod","obj","obl","orphan","parataxis","punct","reparandum","root","vocative","xcomp"],
     sud_deps:["unk","subj","udep","mod","comp","vocative","dislocated","discourse","appos","det","clf","conj","cc","flat","compound","list","parataxis","orphan","goeswith","reparandum","punct"],
   },
@@ -159,11 +159,11 @@ function grew_match(treebank, field) {
   if (global_grew_match[field]["key"] != undefined) {
     get_param += "&clustering=" + encodeURIComponent(global_grew_match[field]["key"]);
   }
-  window.open('http://'+instance+'.grew.fr' + get_param, '_blank');
+  window.open('https://'+instance+'.grew.fr' + get_param, '_blank');
 }
 
 function open_modal() {
-  $("#myModal").modal('show');
+  $("#Collections_modal").modal('show');
 }
 
 // setup the grid after the page has finished loading
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
         app.alert = md.render(`### Cannot find file \`${file}.json\`.`)
       });
   } else {
-    $('#myModal').modal({
+    $('#Collections_modal').modal({
       backdrop: 'static',
       keyboard: false
     });
